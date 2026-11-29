@@ -1277,18 +1277,66 @@ input[type="checkbox"]:disabled {
         right: min(340px, 92vw);
       }
 
-      .minimap-box {
-        width: 80px;
-        height: 54px;
-        left: 10px;
-        bottom: 12px;
-      }
-
-      .canvas-bottom-controls {
-        right: 10px;
-        bottom: 12px;
-      }
+      
     }
+
+    /* Fix mobile viewport height & prevent bottom controls from clipping */
+.canvas-stage {
+  min-height: 0;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    height: 100svh; /* Safe viewport height accounts for mobile browser bottom bars */
+  }
+
+  /* Keep minimap compact & safely above the status footer */
+  .minimap-box {
+    width: 64px;
+    height: 44px;
+    left: 8px;
+    bottom: 8px;
+  }
+
+  /* Keep zoom & grid pills compact & safely inside the right edge */
+  .canvas-bottom-controls {
+    right: 8px;
+    bottom: 8px;
+    gap: 4px;
+    max-width: calc(100vw - 84px);
+  }
+
+  .floating-group {
+    padding: 2px 4px;
+    gap: 1px;
+  }
+
+  .float-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .float-btn .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  #zoomBadge {
+    font-size: 10px !important;
+    padding: 0 3px !important;
+  }
+}
+
+/* On extra-narrow phones (< 380px), stack zoom pill above or hide minimap so they never overlap */
+@media (max-width: 380px) {
+  .minimap-box {
+    display: none;
+  }
+  .canvas-bottom-controls {
+    max-width: calc(100vw - 16px);
+  }
+}
+
   </style>
 </head>
 <body>

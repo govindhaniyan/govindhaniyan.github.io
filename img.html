@@ -1281,15 +1281,20 @@ input[type="checkbox"]:disabled {
     }
 
     /* Fix mobile viewport height & prevent bottom controls from clipping */
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.workspace-main,
 .canvas-stage {
   min-height: 0;
   min-width: 0;
 }
 
 @media (max-width: 960px) {
-  .app-shell {
-    height: 100svh; /* Safe viewport height accounts for mobile browser bottom bars */
-  }
+
 
   /* Keep minimap compact & safely above the status footer */
   .minimap-box {
